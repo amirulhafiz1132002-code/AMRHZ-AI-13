@@ -66,34 +66,33 @@ The repository is the common source of truth for:
 - documented state
 - provenance
 
-## Current Android evidence
+## Android evidence history
 
-Tested environment:
+### Earlier checkpoint — 2026-10-06
+
+The earlier environment check recorded PyTorch availability while Transformers and Tokenizers were unavailable and the source build was blocked. That result is retained as historical evidence, not as the current dependency status.
+
+### Updated checkpoint — 2026-12-04
+
+The project owner reports a successful Termux dependency-build and interactive-agent launch milestone:
 
 - OS: Android / Termux
-- Architecture: ARM64 / aarch64
-- Python: 3.14.6
-- PyTorch: 2.14.1
+- Architecture: aarch64
+- Python: 3.14.10
+- `tokenizers`: 0.22.2; native Android wheel build reported successful for `android_33_arm64_v8a`
+- `transformers`: 4.57.6 reported available
+- `huggingface-hub`: 0.36.2 reported available
+- Android API-level build configuration: `ANDROID_API_LEVEL`
+- Cargo target: `aarch64-linux-android`
+- Agent entry point: `amrhz.py`, reported preflight PASS and interactive mode prompt READY
 
-Observed:
+Detailed record: [Android / Termux Runtime Checkpoint — 2026-12-04](ANDROID_TERMUX_RUNTIME_CHECKPOINT_2026-12-04.md).
 
-| Capability | State |
-|---|---|
-| PyTorch import | VERIFIED |
-| CPU device | VERIFIED |
-| Transformers | NOT AVAILABLE |
-| Compatible `tokenizers` PyPI binary | NOT AVAILABLE |
-| Native Termux `tokenizers` package | NOT FOUND |
-| Source build | BLOCKED |
-| Model inference | NOT VERIFIED |
+### Interpretation and remaining boundary
 
-### Interpretation
+The reported result supersedes the earlier **dependency unavailable / source build blocked** status for this Termux setup. It demonstrates meaningful progress beyond the previous Android boundary.
 
-The Android result establishes a **runtime/dependency compatibility boundary**.
-
-It does not establish that the working-model implementation is broken.
-
-No dependency, model architecture, or requirements change should be introduced solely to manufacture a green result on this environment.
+It does **not yet** independently establish a clean-clone reproduction, successful model loading, real generation/inference, or full AutoPilot execution. Model inference remains **NOT VERIFIED** until a controlled smoke test produces inspectable output. The overall system must not be marked VERIFIED or LIVE on the basis of dependency installation or an interactive menu alone.
 
 ## Cross-device contract
 
