@@ -6,7 +6,7 @@
 
 **Phase:** Working Model v0.1 / Portable Runtime Foundation  
 **State:** DEVELOPMENT / PARTIAL  
-**Implementation:** Real runtime code exists; overall model is not yet VERIFIED or LIVE  
+**Implementation:** Android Termux dependency build and interactive-agent launch reported successful; model inference is not yet VERIFIED  
 **Evidence rule:** Real state > UI simulation · Evidence > claim · Human intention > AI assumption
 
 This repository is the primary AMRHZ AI project record for the model direction, system architecture, provenance, evaluation strategy, and future implementation.
@@ -332,22 +332,19 @@ A device limitation is recorded as an environment boundary rather than hidden th
 
 The architecture remains the design baseline. The working-model branch now contains a real runtime implementation and smoke-test protocol, but the complete model runtime is not yet VERIFIED or LIVE.
 
-### Android verification evidence
+### Android / Termux verification evidence — updated 2026-12-04
 
-On Android / Termux / ARM64:
+The earlier Android dependency-blocked checkpoint is superseded by the Termux build/launch milestone recorded in [the 2026-12-04 Android runtime checkpoint](docs/ANDROID_TERMUX_RUNTIME_CHECKPOINT_2026-12-04.md).
 
-- ✅ PyTorch 2.14.1 imports successfully on CPU.
-- ⚠️ Transformers is not currently installed.
-- ⚠️ No compatible PyPI binary wheel for the required `tokenizers` package was available for this Termux/Python/ARM64 environment.
-- ⚠️ Termux did not provide a native `tokenizers` package in the checked repository.
-- ⚠️ Source installation was blocked during Android API-level detection.
-- ❌ Real model inference has not been verified on this environment.
+Reported on Android / Termux / aarch64 with Python 3.14.10:
 
-Therefore the current state is:
+- ✅ Android API-level detection was configured using `ANDROID_API_LEVEL`.
+- ✅ Rust Android target support was installed and `CARGO_BUILD_TARGET=aarch64-linux-android` was configured.
+- ✅ `tokenizers 0.22.2` native Android wheel build reported successful (`android_33_arm64_v8a.whl`).
+- ✅ `transformers 4.57.6` and `huggingface-hub 0.36.2` reported available.
+- ✅ Project-owner report records the `amrhz.py` preflight and interactive mode prompt as successful.
 
-**PARTIAL / ENVIRONMENT-BLOCKED**
-
-This does not establish a model-code failure. It establishes a dependency/runtime compatibility boundary for the current Android environment.
+**Verification boundary:** this checkpoint establishes the reported dependency-build and interactive-agent launch milestone. It does not yet establish a reproducible clean-clone launch, real model loading/generation, successful inference, or full AutoPilot operation. Overall project maturity therefore remains **DEVELOPMENT / PARTIAL**, not VERIFIED or LIVE.
 
 ### Next session
 
